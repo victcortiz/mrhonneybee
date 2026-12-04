@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tu pedido | mr honneybee</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: repeating-linear-gradient(
+    90deg,
+    #ffffff,
+    #ffffff 55px,
+    #fcffcc 55px,
+    #fcffcc 110px
+  );
+  color: #594334;
+}
+
+header {
+  background: #f3f5a3;
+  text-align: center;
+  padding: 30px 15px;
+}
+
+header h1 {
+  font-family: Georgia, serif;
+  font-size: 36px;
+  margin: 0;
+  color: #60432f;
+}
+
+header p {
+  letter-spacing: 5px;
+  font-size: 12px;
+  color: #89735d;
+}
+
+.contenedor {
+  max-width: 550px;
+  margin: auto;
+  padding: 25px 18px;
+}
+
+.presentacion {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.presentacion p {
+  font-size: 16px;
+}
+
+.ticket {
+  background: #fffdf8;
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 5px 18px #60432f20;
+  border: 2px dashed #d9c99b;
+}
+
+.ticket-logo {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.ticket-logo img {
+  width: 120px;
+  max-height: 120px;
+  object-fit: contain;
+}
+
+.ticket h2 {
+  text-align: center;
+  font-family: Georgia, serif;
+  color: #76513c;
+  font-size: 25px;
+}
+
+.subtitulo {
+  text-align: center;
+  letter-spacing: 3px;
+  font-size: 11px;
+  color: #a18e63;
+}
+
+.numero {
+  text-align: center;
+  background: #f6f2d9;
+  padding: 12px;
+  border-radius: 12px;
+  margin: 22px 0;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.detalle {
+  border-bottom: 1px dashed #d9c99b;
+  padding: 13px 0;
+}
+
+.detalle small {
+  display: block;
+  color: #a18e63;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+.detalle p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.mensaje-final {
+  background: #f6f2d9;
+  border-radius: 15px;
+  padding: 18px;
+  margin-top: 25px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.mensaje-final p {
+  margin: 5px 0;
+}
+
+.pie-ticket {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 13px;
+  color: #977e47;
+}
+
+@media (max-width: 400px) {
+  .ticket {
+    padding: 20px;
+  }
+
+  header h1 {
+    font-size: 30px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>mr honneybee</h1>
+  <p>BANNERS Y DECORACIÓN</p>
+</header>
+
+<div class="contenedor">
+
+  <div class="presentacion">
+    <h2>¡Gracias por tu pedido! 🐝</h2>
+    <p>Tu idea está en nuestras manos. 🤎</p>
+  </div>
+
+  <div class="ticket" id="ticket">
+
+    <div class="ticket-logo">
+      <img src="logo.png" alt="Mr Honneybee">
+    </div>
+
+    <h2>mr honneybee</h2>
+    <div class="subtitulo">COMPROBANTE DE PEDIDO</div>
+
+    <div class="numero">
+      PEDIDO: <span id="numero"></span>
+    </div>
+
+    <div class="detalle">
+      <small>NOMBRE DEL CLIENTE</small>
+      <p id="nombre"></p>
+    </div>
+
+    <div class="detalle">
+      <small>CORREO ELECTRÓNICO</small>
+      <p id="correo"></p>
+    </div>
+
+    <div class="detalle">
+      <small>PRODUCTO SOLICITADO</small>
+      <p id="producto"></p>
+    </div>
+
+    <div class="detalle">
+      <small>DESCRIPCIÓN DEL DISEÑO</small>
+      <p id="descripcion"></p>
+    </div>
+
+    <div class="detalle">
+      <small>FECHA EN QUE LO NECESITAS</small>
+      <p id="fecha"></p>
+    </div>
+
+    <div class="mensaje-final">
+      <p>🐝 ¡Gracias por confiar en nosotros! ♡</p>
+      <p>Este comprobante contiene los detalles de tu solicitud.</p>
+      <p><strong>Envía una captura de este ticket a nuestro Instagram (@mrhonneybee) o WhatsApp (+52 8126408381).</strong></p>
+    </div>
+
+    <div class="pie-ticket">
+      BANNERS Y DECORACIÓN
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+const pedido = JSON.parse(
+  sessionStorage.getItem("pedidoMrHonneybee") || "null"
+);
+
+if (!pedido) {
+  document.querySelector(".ticket").innerHTML =
+    "<h2>Espera... 🐝</h2><p>No encontramos tu pedido. Regresa al inicio y vuelve a realizarlo.</p>";
+} else {
+
+  document.getElementById("numero").textContent = pedido.numero || "";
+  document.getElementById("nombre").textContent = pedido.nombre || "";
+  document.getElementById("correo").textContent = pedido.correo || "";
+  document.getElementById("producto").textContent = pedido.producto || "";
+  document.getElementById("descripcion").textContent = pedido.descripcion || "";
+
+  const fecha = new Date(pedido.fecha + "T00:00:00");
+
+  document.getElementById("fecha").textContent =
+    fecha.toLocaleDateString("es-MX", {
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
+}
+</script>
+
+</body>
+</html>
